@@ -6,7 +6,7 @@ public class Day2
     {
         var blocks = CalculateNumberOfBlocksInAProgram(block, program);
 
-        var max = blocks * 6;
+        var max = blocks * block.Length;
         var remainder = block.Length - block.IndexOf(program[^1..]);
         var distance = max - remainder;
 
