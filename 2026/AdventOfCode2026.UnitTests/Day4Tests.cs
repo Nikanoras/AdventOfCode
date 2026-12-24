@@ -6,13 +6,11 @@ public class Day4Tests
     [InlineData("r", 1)]
     [InlineData("rr", 1)]
     [InlineData("rrr", 1)]
-    public void Test1(string input, int expected)
+    public void CalculateTotalRequiredInstructions_WhenSingleColorRepeats_ShouldReturnOne(string barcode, int expected)
     {
-        var day4 = new Day4();
+        var actual = Day4.CalculateTotalRequiredInstructions([barcode]);
 
-        var instructions = day4.Calculate([input]);
-
-        Assert.Equal(expected, instructions);
+        Assert.Equal(expected, actual);
     }
 
     [Theory]
@@ -21,33 +19,27 @@ public class Day4Tests
     [InlineData("rgbrgb", 3)]
     [InlineData("rgbrgbr", 3)]
     [InlineData("rgbrgbrg", 3)]
-    public void Test2(string input, int expected)
+    public void CalculateTotalRequiredInstructions_WhenMultipleColorsRepeat_ShouldReturnRepeatingSequenceLength(string barcode, int expected)
     {
-        var day4 = new Day4();
+        var actual = Day4.CalculateTotalRequiredInstructions([barcode]);
 
-        var instructions = day4.Calculate([input]);
-
-        Assert.Equal(expected, instructions);
+        Assert.Equal(expected, actual);
     }
 
     [Theory]
     [InlineData("?", 1)]
     [InlineData("r?", 1)]
-    public void Test3(string input, int expected)
+    public void CalculateTotalRequiredInstructions_WhenBarcodeHasIllegibleColors_ShouldReturnFewestInstructions(string barcode, int expected)
     {
-        var day4 = new Day4();
+        var actual = Day4.CalculateTotalRequiredInstructions([barcode]);
 
-        var instructions = day4.Calculate([input]);
-
-        Assert.Equal(expected, instructions);
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
-    public void Test4()
+    public void CalculateTotalRequiredInstructions_WithMultipleBarcodes_ShouldReturnSumOfAllBarcodes()
     {
-        var day4 = new Day4();
-
-        var arr = new[]
+        var barcodes = new[]
         {
             "rgbrgbrgbr",
             "?rv",
@@ -56,17 +48,15 @@ public class Day4Tests
             "??b?????",
             "???"
         };
-        var instructions = day4.Calculate(arr);
+        var actual = Day4.CalculateTotalRequiredInstructions(barcodes);
 
-        Assert.Equal(16, instructions);
+        Assert.Equal(16, actual);
     }
 
     [Fact]
-    public void Test5()
+    public void CalculateTotalRequiredInstructions_WithTestData_ShouldReturnExpectedResult()
     {
-        var day4 = new Day4();
-
-        var arr = new[]
+        var barcodes = new[]
         {
             "rro??",
             "?g",
@@ -83,45 +73,59 @@ public class Day4Tests
             "?????",
             "?r??v?r"
         };
-        var instructions = day4.Calculate(arr);
+        var actual = Day4.CalculateTotalRequiredInstructions(barcodes);
 
-        Assert.Equal(31, instructions);
+        Assert.Equal(31, actual);
     }
 
     [Fact]
-    public async Task Real()
+    public async Task CalculateTotalRequiredInstructions_WithRealData_ShouldReturnExpectedResult()
     {
-        var arr = await File.ReadAllLinesAsync("Day4.txt");
+        var barcodes = await File.ReadAllLinesAsync("Day4.txt");
 
-        var day4 = new Day4();
+        var actual = Day4.CalculateTotalRequiredInstructions(barcodes);
 
-        var instructions = day4.Calculate(arr);
+        Assert.Equal(8023, actual);
+    }
 
-        Assert.Equal(8023, instructions);
+    [Fact]
+    public async Task CalculateFewestInstructions_WithRealDataJoinedIntoSingleBarcode_ShouldReturnExpectedResult()
+    {
+        var fileContent = await File.ReadAllTextAsync("Day4.txt");
+
+        var barcode = fileContent.Replace(Environment.NewLine, "");
+        var actual = Day4.CalculateFewestInstructions(barcode);
+
+        Assert.Equal(1524, actual);
+    }
+
+    [Fact]
+    public void CalculateFewestInstructions_WithTestDataJoinedIntoSingleBarcode_ShouldReturnExpectedResult()
+    {
+        var barcode =
+            "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r";
+        var actual = Day4.CalculateFewestInstructions(barcode);
+
+        Assert.Equal(16, actual);
+    }
+
+    [Fact]
+    public void CalculateFewestInstructions_WhenOnlyOneColorIsLegible_ShouldReturnOne()
+    {
+        var barcode =
+            "??b?????";
+        var actual = Day4.CalculateFewestInstructions(barcode);
+
+        Assert.Equal(1, actual);
     }
     
-    // [Fact]
-    // public async Task Real2()
-    // {
-    //     var arr = await File.ReadAllTextAsync("Day4.txt");
-    //
-    //     var day4 = new Day4();
-    //
-    //     var replace = arr.Replace(Environment.NewLine, "");
-    //     var instructions = day4.Calculate([replace]);
-    //
-    //     Assert.Equal(16, instructions);
-    // }
-    
-    // [Fact]
-    // public void Test6()
-    // {
-    //     var day4 = new Day4();
-    //
-    //     var replace =
-    //         "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r";
-    //     var instructions = day4.Calculate([replace]);
-    //
-    //     Assert.Equal(16, instructions);
-    // }
+    [Fact]
+    public void CalculateFewestInstructions_WhenShorterSequencesConflict_ShouldReturnFewestValidInstructions()
+    {
+        var barcode =
+            "o??v???y";
+        var actual = Day4.CalculateFewestInstructions(barcode);
+
+        Assert.Equal(5, actual);
+    }
 }
